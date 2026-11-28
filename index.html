@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>弥勒纳苏濮传统服饰元素数据库</title>
+<title>弥勒彝族纳苏濮服饰要素图谱数字化资源体系</title>
 <style>
 :root{
   --paper:#f6f1e8; --card:#fffdf9; --ink:#26221d; --sub:#6b6257;
@@ -127,10 +127,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--navy)}
 
 <script>
 /* ============================================================
-   弥勒纳苏濮（大黑彝）传统服饰元素数据库 · 网页版原型
+   弥勒彝族纳苏濮服饰要素图谱数字化资源体系 · 网页版原型
    四个功能：首页 / 检索 / 上传 / 我的
    说明：静态前端原型，示例数据内联；示意图为内联 SVG 占位，
-   正式版本可替换为实拍原图 / 矢量 SVG / 上色稿，接入云数据库。
+   正式版本可替换为实拍原图 / 矢量 SVG / 上色稿，接入云端资源存储服务。
    ============================================================ */
 
 /* ---------- 类目与编码字典 ---------- */
@@ -369,7 +369,7 @@ function viewHome(){
   return `
   <div class="topbar">
     <div class="kicker">MILE NASU PU · INTANGIBLE HERITAGE</div>
-    <h1>弥勒纳苏濮传统服饰元素数据库</h1>
+    <h1>弥勒彝族纳苏濮服饰要素图谱数字化资源体系</h1>
     <p>云南弥勒纳苏濮（大黑彝）服饰元素数字化采集 · 编码 · 检索 · 设计复用</p>
   </div>
   <div class="wrap">
@@ -442,7 +442,7 @@ function viewUpload(){
     : f.cat==='D' ? '围裙需上传整体图及腰头、下摆刺绣、系带细节图。'
     : '按槽位上传对应视图；无对应视图可留空。';
   return `
-  <div class="topbar"><h1 style="font-size:17px">档案录入上传</h1><p>按类目上传对应素材，自动生成编码入库</p></div>
+  <div class="topbar"><h1 style="font-size:17px">档案录入上传</h1><p>按类目上传对应素材，自动生成编码并归档</p></div>
   <div class="wrap">
     <div class="info-block" style="margin-top:0">
       <h3>素材图像 · ${CATS[f.cat].name}（${slots.length} 个槽位）</h3>
@@ -488,7 +488,7 @@ function viewUpload(){
       </div>
       <button class="btn btn-primary btn-block" onclick="submitEntry()">添加到本次浏览</button>
       <button class="btn btn-ghost btn-block" style="margin-top:10px" onclick="resetForm()">清空表单（含已选图片）</button>
-      <div class="hint" style="margin-top:8px">原型提示：本页录入的图片与档案保存在当前浏览器内存，刷新后需重新上传；正式版将接入云存储与云数据库。</div>
+      <div class="hint" style="margin-top:8px">原型提示：本页录入的图片与档案保存在当前浏览器内存，刷新后需重新上传；正式版将支持图片与档案的云端保存。</div>
     </div>
   </div>`;
 }
@@ -497,7 +497,7 @@ function viewUpload(){
 function viewMine(){
   const list=DB.filter(i=>state.fav.has(i.code));
   return `
-  <div class="topbar"><h1 style="font-size:17px">我的</h1><p>收藏元素 · 编码规范 · 数据库说明</p></div>
+  <div class="topbar"><h1 style="font-size:17px">我的</h1><p>收藏元素 · 编码规范 · 数字化资源体系说明</p></div>
   <div class="wrap about">
     <div class="section-title">我的收藏（${list.length}）</div>
     <div class="card-list">
@@ -517,13 +517,13 @@ function viewMine(){
       </table>
     </div>
 
-    <div class="section-title">数据库简介</div>
+    <div class="section-title">数字化资源体系简介</div>
     <div class="info-block">
-      <p>本库面向服饰研究者、设计专业学生与非遗传承人，对云南弥勒纳苏濮（大黑彝）传统服饰元素进行数字化采集与分类建档，涵盖服饰平面图、穿戴效果图、帽饰、围裙及刺绣纹样，支持编码检索与设计复用，服务于非遗研究、教学与文化创新设计。</p>
+      <p>本数字化资源体系面向服饰研究者、设计专业学生与非遗传承人，对云南弥勒纳苏濮（大黑彝）传统服饰元素进行数字化采集与分类建档，涵盖服饰平面图、穿戴效果图、帽饰、围裙及刺绣纹样，支持编码检索与设计复用，服务于非遗研究、教学与文化创新设计。</p>
     </div>
 
     <div class="disclaimer">
-      版权与使用声明：本库素材来源于云南弥勒纳苏濮（大黑彝）彝族支系传统服饰采风记录，仅供学习、研究与非遗创新设计使用，禁止未经授权商用。本页面为前端原型：示意图为内联 SVG 占位，示例数据内联存储；正式版本可对接微信云开发 / 云存储，录入实拍原图、SVG 矢量线稿与上色稿，并保留传承人备注与来源溯源。
+      版权与使用声明：体系收录的素材来源于云南弥勒纳苏濮（大黑彝）彝族支系传统服饰采风记录，仅供学习、研究与非遗创新设计使用，禁止未经授权商用。本页面为前端原型：示意图为内联 SVG 占位，示例数据内联存储；正式版本可对接微信云开发 / 云存储，录入实拍原图、SVG 矢量线稿与上色稿，并保留传承人备注与来源溯源。
     </div>
   </div>`;
 }
@@ -706,7 +706,7 @@ function submitEntry(){
   DB.unshift(entry);
   /* 重置表单 */
   state.form=defaultForm();
-  toast('已入库 '+code);
+  toast('已归档 '+code);
   go('detail',code);
 }
 
